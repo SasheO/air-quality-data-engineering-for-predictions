@@ -4,7 +4,7 @@
 
 Machine learning pipelines introduce a constraint that traditional BI and reporting pipelines do not have: a feature is only valid if it reflects information that would have actually been available at the time a prediction is made. Violating this constraint — commonly called **data leakage** or **training/serving skew** — is one of the most common and difficult-to-detect failure modes in production ML systems. A model trained on a feature that quietly encodes the future will score beautifully in evaluation and then quietly underperform in production.
 
-This project builds a pipeline that ingests hourly air quality data for multiple cities, engineers time-aware features from it, and produces two consistent outputs: an **offline table** used for model training and an **online table** used for live inference. A gradient-boosted tree model is trained on top of this pipeline to forecast air quality (AQI) several hours ahead. The emphasis of the project is the data engineering required to support the model, not the model itself.
+This project builds a pipeline that ingests hourly air quality data for multiple cities, engineers time-aware features from it, and produces two consistent outputs: an **offline table** used for model training and an **online table** used for live inference. A gradient-boosted tree model is trained on top of this pipeline to forecast air quality (AQI) several hours ahead. The emphasis of the project is the data engineering required to support the model, the model itself, and the basic operations to provide monitoring of the models performance and statistics.
 
 The core engineering problems this project addresses:
 
@@ -13,7 +13,7 @@ The core engineering problems this project addresses:
 - Keeping training data and live serving data consistent, so a model performs the same way in production as it did in evaluation
 - Validating data quality automatically, on a schedule, without manual intervention
 
-The value delivered:
+What is delivered:
 
 - A repeatable hourly pipeline from raw API ingestion to served predictions
 - A documented, tested feature layer shared by training and serving
@@ -83,14 +83,6 @@ Air quality forecasting supports genuine use cases such as public health advisor
 ## Pipeline Architecture
 
 ![Pipeline architecture diagram](images/air-quality.drawio.png)
-
-The pipeline flows as follows:
-
-1. **Extract** — Airflow fetches hourly air pollution data per city from the OpenWeatherMap API.
-2. **Stage** — Parsed rows are written to a staging table in MinIO/ClickHouse staging.
-3. **Load raw** — Rows are bulk-inserted into the append-only raw ClickHouse table.
-4. **Transform** — dbt models compute the shared feature logic, materialising the offline feature table and the latest-row online table from the same code.
-5. **Validate** — dbt tests
 
 ## Setup Instructions
 
@@ -164,7 +156,7 @@ From the Airflow webserver, type locate `air_quality_historical` DAG and Toggle 
 
 ![Historical Runs diagram](images/historical-run.png)
 
-To train the model, toggle on the `air_quality_historical` DAG. Details on the model, its accuracy, and more are available in the `monitoring.ml_model_stats` table and will also show in the logs of the Dag Run.
+To train the model, click the run button on the `air_quality_train` DAG. Details on the model, its accuracy, and more are available in the `monitoring.ml_model_stats` table and will also show in the logs of the Dag Run.
 
 To turn on the live hourly predictions and update pipeline, fill in 'MODEL_KEY' in `dags\air_quality_live.py` with your trained model path. An example is provided in the table
 
