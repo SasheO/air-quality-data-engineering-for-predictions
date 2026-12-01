@@ -184,7 +184,7 @@ limit 1 BY city, local_time_of_measurement
 where prediction is not null
 ;
 
--- Sample query: "What is the most recent AQI for each city?"
+-- Sample query: "What are the available models for air quality data and their stats?"
 select 
     model_name,
     model_type,
@@ -195,8 +195,9 @@ select
     entry_timestamp,
     details_json
     from monitoring.ml_model_stats 
-where model_type = 'lightgbm.LGBMClassifier'
+where model_class = 'air_quality'
 and first_entry = true
+order by entry_timestamp desc
 ```
 
 The DAG will also generate dbt docs with descriptions of tables, columns, relationships, dependencies, and data tests, viewable within the Airflow webserver via **browse > dbt Docs**.
