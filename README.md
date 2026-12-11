@@ -239,10 +239,8 @@ Appropriate unique, not-null, accepted-values, and relationships tests are imple
 
 To test that the pipeline fails gracefully on a bad or missing API response, a negative test case was implemented: the API key was temporarily replaced with an invalid value, which caused the extraction task to fail with a clear error and the pipeline to halt before writing any partial rows. A screenshot of the failed validation task is included in `images/`.
 
-TODO: include screenshot
+!Failed Run diagram](images/failed-run.png)
 
 ## Known Limitations and Ideas for Extending the Project
 
-The MLOps side of this project is intentionally rudimentary and leaves substantial room for improvement. At present, model artifacts are serialized with Python's `pickle` and stored in MinIO behind HMAC-signed URLs, and a single monitoring table captures basic model statistics. That is the extent of the operational tooling.
-
-There is no experiment tracking, model registry, automated retraining trigger, drift detection, or alerting. Pickle also carries well-known security and portability drawbacks, and a lone monitoring table offers visibility but no automated response. This project could benefit from more robust MLOps practices.
+The MLOps side of this project is intentionally rudimentary and leaves substantial room for improvement. At present, model artifacts are serialized with Python's `pickle` and stored in MinIO behind HMAC-signed URLs, and a single monitoring table captures basic model statistics. That is the extent of the operational tooling. Pickle also carries well-known security and portability drawbacks, and a lone monitoring table offers visibility but no automated response. This project could benefit from more robust MLOps practices.
