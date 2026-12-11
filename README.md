@@ -239,7 +239,7 @@ Appropriate unique, not-null, accepted-values, and relationships tests are imple
 
 To test that the pipeline fails gracefully on a bad or missing API response, a negative test case was implemented: the API key was temporarily replaced with an invalid value, which caused the extraction task to fail with a clear error and the pipeline to halt before writing any partial rows. A screenshot of the failed validation task is included in `images/`.
 
-!Failed Run diagram](images/failed-run.png)
+![Failed Run diagram](images/failed-run.png)
 
 ## Known Limitations and Ideas for Extending the Project
 
